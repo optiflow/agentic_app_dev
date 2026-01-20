@@ -1,0 +1,20 @@
+{
+  "name": "hdb-listing-backend",
+  "version": "1.0.0",
+  "description": "Backend API for HDB property listing platform",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "seed": "node src/seed.js"
+  },
+  "keywords": ["hdb", "property", "listing", "singapore"],
+  "license": "MIT",
+  "dependencies": {
+    "better-sqlite3": "^9.4.3",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "express-validator": "^7.0.1",
+    "uuid": "^9.0.0"
+  }
+}
