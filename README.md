@@ -10,12 +10,23 @@ A property listing platform focused on HDB (Housing Development Board) flats in 
 - Create new listings with comprehensive property details
 - Responsive design for desktop and mobile devices
 
+### AI-Powered Features (Google Gemini)
+
+- **Natural Language Search**: Describe what you're looking for in plain English
+  - Example: "4-room flat in Tampines under 500K near MRT with good schools"
+- **Intelligent Query Understanding**: AI extracts search parameters from conversational queries
+- **Personalized Recommendations**: Get property suggestions based on your profile
+- **Price Analysis**: AI-powered assessment of listing prices vs market averages
+- **Chat Interface**: Floating AI assistant available on every page
+- **Dedicated AI Search Page**: Full-screen search experience with detailed results
+
 ## Tech Stack
 
 ### Backend
 - **Node.js** with Express.js
 - **SQLite** database with better-sqlite3
 - **Express Validator** for input validation
+- **Google Generative AI** (Gemini) for AI features
 - RESTful API design
 
 ### Frontend
@@ -66,6 +77,24 @@ npm run seed  # Populate database with sample data
 npm start     # Start the API server on port 3001
 ```
 
+### Environment Variables (for AI features)
+
+Create a `.env` file in the backend directory:
+
+```bash
+cp backend/.env.example backend/.env
+```
+
+Edit `backend/.env` and add your Google Gemini API key:
+
+```
+GEMINI_API_KEY=your_api_key_here
+```
+
+Get your API key from: https://makersuite.google.com/app/apikey
+
+Note: The application works without the API key, but AI features will be disabled.
+
 ### Frontend Setup
 
 ```bash
@@ -93,6 +122,15 @@ The frontend development server proxies API requests to the backend.
 ### Flat Types
 - `GET /api/flat-types` - Get all flat types
 - `GET /api/flat-types/:id` - Get flat type with recent listings
+
+### AI Search (Requires Gemini API Key)
+- `POST /api/ai/search` - Natural language property search
+- `POST /api/ai/refine` - Refine previous search results
+- `POST /api/ai/recommend` - Get personalized recommendations
+- `GET /api/ai/analyze/:id` - Analyze pricing for a listing
+- `GET /api/ai/suggestions` - Get search suggestions
+- `GET /api/ai/conversation` - Get conversation history
+- `DELETE /api/ai/conversation` - Clear conversation
 
 ### Other
 - `GET /api/stats` - Get platform statistics

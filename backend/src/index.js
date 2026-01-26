@@ -1,9 +1,12 @@
+require('dotenv').config();
+
 const express = require('express');
 const cors = require('cors');
 const db = require('./database');
 const listingsRouter = require('./routes/listings');
 const townsRouter = require('./routes/towns');
 const flatTypesRouter = require('./routes/flatTypes');
+const aiSearchRouter = require('./routes/aiSearch');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -22,6 +25,7 @@ app.use((req, res, next) => {
 app.use('/api/listings', listingsRouter);
 app.use('/api/towns', townsRouter);
 app.use('/api/flat-types', flatTypesRouter);
+app.use('/api/ai', aiSearchRouter);
 
 // Health check
 app.get('/api/health', (req, res) => {
